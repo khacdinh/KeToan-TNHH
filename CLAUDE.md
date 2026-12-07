@@ -31,6 +31,8 @@ Requires Node ≥ 22.13 (`node:sqlite`; Node 24 LTS recommended).
 
 **MCP server (`src/mcp-server.js`, `npm run mcp`)**: stdio MCP for AI assistants, hand-rolled JSON-RPC (`src/mcp/rpc.js`, no SDK dependency). `src/mcp/tools.js` opens the same DB, builds the app and calls the real routes with `app.inject` under a real user (`TNHH_MCP_USER`, default first active admin; a session row is created directly), so auth, validation, lock date and audit log apply. Read tools wrap existing routes. Every change is two-step: a `xem_truoc_*` tool (create / edit / delete voucher, add / edit / delete catalog row) runs the real route inside a savepoint that is always rolled back (tool calls are serialised so nothing interleaves across the awaits) and returns a single-use `ma_xac_nhan` (30 min); `xac_nhan_thay_doi` replays exactly that request. Voucher edits merge the sent fields into the stored voucher (`noiDungSua`; omitted `lines` keep the stored lines). `TNHH_MCP_CHI_DOC=1` drops the writing tools. `openDb` sets `busy_timeout` because the web server and the MCP process share the file. stdout is reserved for JSON-RPC. `.mcp.json` registers it for Claude Code; tests in `test/mcp.test.js`.
 
+**Claude skills (`skills/`)**: `bao-cao-tai-chinh` and `can-doi-ke-toan` are Claude Desktop skills (uploaded as zips, one folder per zip) that check and explain the TT200 reports through the MCP tools. `references/chi-tieu-b01-b02.md` in both is generated from `src/data/bc_mau.json`; when the template changes, regenerate it or edit both copies.
+
 ## Notes
 
 - Money amounts are rounded server-side (`r0`/`r2`/`r4` helpers in services); dates are `YYYY-MM-DD` strings validated by round-trip.

@@ -110,6 +110,8 @@ function upgradeMasterData(db) {
       db.prepare("UPDATE dm_tk SET ten_tk = ?, ten_tk_eng = ? WHERE tk = '3385'").run('Phải trả về cổ phần hóa', 'Payables on equitization');
     }
     if (has('3338') && db.prepare("SELECT 1 FROM so_cai WHERE tk_no = '3338' OR tk_co = '3338' LIMIT 1").get()) moveAccount('3338', '33382');
+    // B01 code 123 took all of 128, so 1283 (short-term loans) was counted again in code 135; a template the user edited is left alone
+    db.prepare("UPDATE bc_mau SET tk = '1281,1282,1288' WHERE mau = 'B01' AND ma_so = '123' AND tk = '128'").run();
     const insNx = db.prepare('INSERT OR IGNORE INTO dm_nx (ma_nx, ten_nx, ma_nvu, loai_ct, dk_so_cai, tk_ngam_dinh) VALUES (?,?,?,?,?,?)');
     for (const t of TRANSACTION_TYPES) insNx.run(...t);
     const insInv = db.prepare('INSERT OR IGNORE INTO dm_lhd (ma_lhd, ten_lhd, mau_so) VALUES (?,?,?)');
