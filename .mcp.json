@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ke-toan-tnhh": {
+      "command": "node",
+      "args": ["src/mcp-server.js"],
+      "env": {}
+    }
+  }
+}

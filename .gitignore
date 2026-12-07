@@ -1,0 +1,15 @@
+# libraries: installed by npm / Chay-Ke-Toan.bat
+/node_modules/
+
+# company data and backups: never in the repository
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+# build output (npm run package)
+/dist/
+
+# local tool state
+.unslop-anything/
+.claude/settings.local.json

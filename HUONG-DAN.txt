@@ -1,0 +1,63 @@
+PHẦN MỀM KẾ TOÁN TNHH – HƯỚNG DẪN CÀI ĐẶT NHANH
+================================================
+
+1. Yêu cầu
+   - Máy Windows đã cài Node.js bản 22.13 trở lên (khuyên dùng bản 24 LTS: https://nodejs.org).
+   - Có Internet trong lần chạy đầu tiên, để phần mềm tự tải thư viện (chiếm khoảng 50 MB trên máy).
+     Nếu lần đầu bị mất mạng giữa chừng, chỉ cần chạy lại Chay-Ke-Toan.bat để tải tiếp.
+
+2. Cài đặt
+   - Giải nén file zip vào một thư mục cố định, ví dụ C:\KeToan-TNHH
+     (không chạy trực tiếp từ trong file zip).
+
+3. Chạy phần mềm
+   - Bấm đúp file Chay-Ke-Toan.bat.
+   - Lần đầu phải đợi tải thư viện. Sau đó trình duyệt tự mở http://localhost:3000
+   - Đăng nhập lần đầu: tài khoản admin, mật khẩu admin.
+     Hãy đổi mật khẩu ngay (Hệ thống › Đổi mật khẩu).
+   - KHÔNG đóng cửa sổ đen trong khi đang làm việc. Làm xong thì đóng cửa sổ đó để tắt phần mềm.
+
+4. Bắt đầu sử dụng
+   - Hệ thống › Thông tin đơn vị: nhập tên công ty, mã số thuế, địa chỉ, cơ quan thuế.
+   - Đầu kỳ › Số dư đầu tài khoản: nhập số dư đầu năm.
+   - Danh mục › Sản phẩm, công trình: khai báo công trình (chủ đầu tư, tỉnh/thành, dở dang đầu kỳ).
+
+5. Công việc hằng tháng
+   - Nhập hóa đơn: Mua hàng › Nhập hóa đơn điện tử (XML / JSON). Tải file XML ở hoadondientu.gdt.gov.vn
+     (giải nén nếu là .zip), chọn nhiều file một lúc; phần mềm tự lập phiếu và bỏ qua hóa đơn đã nhập.
+     Nếu cổng chỉ cho xem, không cho tải: ở trang Tra cứu hóa đơn nhấn F12 › Network, bấm Tìm kiếm,
+     chọn dòng "purchase?" (mua vào) hoặc "sold?" (bán ra) › Response, chép toàn bộ rồi dán vào ô
+     "Dán JSON" trên màn hình nhập. Hóa đơn đã hủy / đã bị thay thế được bỏ qua; hóa đơn điều chỉnh
+     có số tiền phải tự kiểm tra rồi tích chọn.
+   - Hóa đơn mua từ 5 triệu đồng (gồm thuế) phải chuyển khoản mới được khấu trừ thuế: nếu ghi trả bằng
+     tiền mặt (TK 111) phần mềm sẽ cảnh báo và không tính vào chỉ tiêu [25].
+   - Cuối tháng: Kế toán tổng hợp › Tổng hợp cuối kỳ › "Chạy cuối tháng" (chạy lại nhiều lần không sao).
+   - Cuối năm: sau khi chạy cuối tháng 12, dùng "Chuyển số dư sang năm sau" để có số dư đầu năm mới.
+   - Quyết toán TNDN: trên tờ khai 03/TNDN, khung "Gợi ý chỉ tiêu [B4]" liệt kê các khoản chi không được trừ.
+
+6. Dữ liệu và sao lưu
+   - Toàn bộ dữ liệu nằm trong thư mục data\ cạnh file Chay-Ke-Toan.bat.
+   - Thường xuyên sao lưu (Hệ thống › Sao lưu số liệu › Tải bản sao lưu), hoặc chép thư mục data\ sang nơi khác.
+   - Khôi phục: Hệ thống › Sao lưu số liệu › "Chọn file sao lưu (.db) để khôi phục", hoặc chọn một bản
+     trong danh sách "Bản sao lưu tự động". Dữ liệu hiện tại được tự sao lưu trước khi thay, nên vẫn
+     lấy lại được (khôi phục bản "truoc-khoi-phuc-…" trong danh sách).
+
+7. Kết nối trợ lý AI (Claude Desktop) – không bắt buộc
+   - Phần mềm có sẵn MCP server để AI hỏi số liệu (sổ sách, báo cáo, công nợ, thuế, tồn kho) và thêm /
+     sửa / xoá chứng từ, danh mục theo 2 bước: AI cho xem trước, chỉ làm khi bạn đồng ý.
+   - Cài Claude Desktop (https://claude.ai/download), mở và đăng nhập một lần.
+   - Bấm đúp file Cai-Tro-Ly-AI.bat, chọn 1 (xem số liệu + thêm / sửa / xoá) hoặc 2 (chỉ xem số liệu).
+     Chạy lại file này và chọn 3 để gỡ. File cấu hình cũ của Claude Desktop được sao lưu trước khi sửa.
+   - Tắt hẳn Claude Desktop (chuột phải biểu tượng Claude ở khay hệ thống › Quit) rồi mở lại.
+   - Nếu chuyển thư mục phần mềm sang chỗ khác thì chạy lại Cai-Tro-Ly-AI.bat.
+   - Nâng cao: AI làm việc dưới tên quản trị viên đầu tiên; muốn dùng tên khác thì chạy
+     node src\mcp\cai-dat.js --nguoi-dung ten_dang_nhap (thêm --chi-doc nếu chỉ cho xem).
+   - Mọi thay đổi do AI làm vẫn theo đúng quy tắc của phần mềm (khoá sổ, mã đang dùng thì không xoá được…)
+     và được ghi nhật ký dưới tên người dùng trên. Xoá là không hoàn tác được: đọc kỹ bản xem trước.
+
+8. Lưu ý quan trọng
+   - Số liệu tờ khai (01/GTGT, phụ lục giảm thuế, 03/TNDN, 05/QTT-TNCN) cần đối chiếu lại
+     trong HTKK trước khi nộp. File XML xuất cho HTKK chưa được kiểm chứng.
+   - Hệ thống tài khoản hiện theo Thông tư 200. Chế độ kế toán theo Thông tư 99/2025
+     (áp dụng từ năm 2026) chưa được cập nhật.
+   - Đây là bản dùng thử song song: nên nhập song song với phần mềm đang dùng và so sánh kết quả.
