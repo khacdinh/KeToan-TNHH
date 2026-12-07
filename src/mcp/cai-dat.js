@@ -1,7 +1,8 @@
 // Cài / gỡ trợ lý AI: thêm MCP server "ke-toan-tnhh" vào cấu hình Claude Desktop (Cai-Tro-Ly-AI.bat gọi file này).
 //   node src/mcp/cai-dat.js [--chi-doc] [--nguoi-dung <ten>] [--go-bo] [--thu-muc <thư mục cấu hình>]
-// Claude Desktop bản thường đọc %APPDATA%\Claude\claude_desktop_config.json; bản Microsoft Store đọc bản sao trong
-// %LOCALAPPDATA%\Packages\Claude_*\LocalCache\Roaming\Claude. File nào đang có thì cập nhật file đó (sao lưu trước).
+// Claude Desktop bản thường đọc %APPDATA%\Claude\claude_desktop_config.json; bản Microsoft Store cũ đọc bản sao trong
+// %LOCALAPPDATA%\Packages\Claude_*\LocalCache\Roaming\Claude, bản Store mới đọc %LOCALAPPDATA%\Claude-Data\claude_*.
+// File nào đang có thì cập nhật file đó (sao lưu trước); chỉ đổi mục mcpServers, các thiết lập khác giữ nguyên.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -26,10 +27,13 @@ function thuMucCauHinh() {
   if (thuMucRieng) { fs.mkdirSync(path.resolve(thuMucRieng), { recursive: true }); return [path.resolve(thuMucRieng)]; }
   const ds = [];
   if (process.env.APPDATA) ds.push(path.join(process.env.APPDATA, 'Claude'));
-  const pk = path.join(process.env.LOCALAPPDATA || '', 'Packages');
-  try {
-    for (const n of fs.readdirSync(pk)) if (/^Claude_/i.test(n)) ds.push(path.join(pk, n, 'LocalCache', 'Roaming', 'Claude'));
-  } catch { /* không có bản Store */ }
+  const local = process.env.LOCALAPPDATA || '';
+  const con = (dir, re, ...tail) => {
+    try { for (const n of fs.readdirSync(dir)) if (re.test(n)) ds.push(path.join(dir, n, ...tail)); } catch { /* không có */ }
+  };
+  // bản Store cũ: bản sao ảo hoá trong gói; bản Store mới: dữ liệu chuyển sang %LOCALAPPDATA%\Claude-Data\claude_<mã gói>
+  con(path.join(local, 'Packages'), /^Claude_/i, 'LocalCache', 'Roaming', 'Claude');
+  con(path.join(local, 'Claude-Data'), /^claude_/i);
   const seen = new Set();
   return ds.filter(d => {
     if (!fs.existsSync(d)) return false;
